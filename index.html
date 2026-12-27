@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A tiny pink kingdom for Manni — certified annoying legend, soft-hearted bestie.">
+<meta name="theme-color" content="#f8bbd0">
+<title>Manni · certified annoying legend 🎀</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #fce4ec 0%, #f8bbd0 40%, #f3e5f5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.5rem 1rem 3rem;
+    overflow-x: hidden;
+  }
+
+  .bg-bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255, 220, 240, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+    animation: float 14s infinite alternate ease-in-out;
+    pointer-events: none;
+  }
+  @keyframes float {
+    0%   { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-30px) scale(1.05); }
+  }
+  .bg-bubble:nth-child(1) { width: 300px; height: 300px; top: -80px; left: -80px; }
+  .bg-bubble:nth-child(2) { width: 500px; height: 500px; bottom: -150px; right: -100px; animation-duration: 18s; }
+  .bg-bubble:nth-child(3) { width: 200px; height: 200px; top: 40%; left: 70%; animation-duration: 12s; }
+  .bg-bubble:nth-child(4) { width: 350px; height: 350px; bottom: 10%; left: 10%; animation-duration: 20s; }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    max-width: 820px;
+    width: 100%;
+    background: rgba(255, 245, 250, 0.78);
+    backdrop-filter: blur(12px);
+    border-radius: 48px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 25px 40px -10px rgba(180, 100, 140, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 220, 240, 0.7);
+  }
+
+  /* PAGE SYSTEM */
+  .page { display: none; animation: pageIn 0.45s ease forwards; }
+  .page.active { display: block; }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header { text-align: center; margin-bottom: 1.5rem; }
+  .header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #a63e6b;
+    text-shadow: 2px 2px 0 rgba(255, 200, 220, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .header h1 i { font-size: 2rem; color: #d45d8c; }
+
+  .subhead {
+    font-size: 1.05rem;
+    color: #b35e7e;
+    font-weight: 600;
+    background: rgba(255, 230, 240, 0.7);
+    padding: 0.5rem 1.5rem;
+    border-radius: 40px;
+    display: inline-block;
+    margin-top: 8px;
+    border: 1px solid rgba(255, 200, 220, 0.8);
+  }
+
+  .page-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f3c4d6;
+    border: 1px solid #e59bb5;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: #d45d8c;
+    transform: scale(1.35);
+    box-shadow: 0 0 0 3px rgba(212, 93, 140, 0.2);
+  }
+  .dot.done { background: #f4a2b0; }
+
+  /* ROAST METER */
+  .roast-meter {
+    background: rgba(255, 230, 240, 0.8);
+    border-radius: 30px;
+    padding: 1rem 1.5rem;
+    margin: 1.2rem 0;
+    border: 2px dashed #e59bb5;
+    text-align: center;
+  }
+  .roast-meter .label {
+    font-weight: 700;
+    color: #a13e64;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+  }
+  .meter-track {
+    height: 22px;
+    background: #ffe4ee;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #f3b8cf;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffb6c1, #ff7fa8, #e04f85);
+    border-radius: 20px;
+    transition: width 0.5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .roast-status {
+    margin-top: 0.6rem;
+    font-weight: 600;
+    color: #8a3b5c;
+    font-size: 0.95rem;
+  }
+
+  /* annoying buttons */
+  .annoying-zone {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 1.2rem 0 1rem;
+  }
+  .annoy-btn {
+    background: #ffeaf1;
+    border: none;
+    border-radius: 60px;
+    padding: 0.8rem 1.5rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #a13e64;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 0 #d999b0, 0 10px 15px -5px rgba(180, 90, 130, 0.3);
+    transition: all 0.1s ease;
+    cursor: pointer;
+    border: 1px solid #ffc1d6;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .annoy-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #d999b0;
+  }
+  .annoy-btn:hover { background: #ffdee9; }
+  .annoy-btn i { color: #c94f7c; }
+  .annoy-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 6px 0 #d999b0;
+  }
+
+  /* message bubble */
+  .message-bubble {
+    background: white;
+    border-radius: 32px 32px 32px 8px;
+    padding: 1rem 1.5rem;
+    margin: 1.2rem auto 0.5rem;
+    max-width: 92%;
+    display: block;
+    color: #531f35;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 6px 0 #f0cadb, 0 10px 18px -6px #cfa5b8;
+    border: 1px solid #ffe2ed;
+    text-align: center;
+    min-height: 3.5rem;
+  }
+
+  /* page 2 — lying loader */
+  .big-loader {
+    background: rgba(255, 240, 248, 0.85);
+    border-radius: 32px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px dashed #e59bb5;
+  }
+  .big-loader .loader-percent {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #d45d8c;
+    text-shadow: 2px 2px 0 #ffd9e6;
+  }
+  .big-loader .loader-msg {
+    font-weight: 600;
+    color: #a13e64;
+    margin-top: 0.5rem;
+    min-height: 2.6rem;
+    font-size: 1rem;
+  }
+  .big-loader .mini-track {
+    height: 14px;
+    background: #ffe4ee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 1rem 0;
+    border: 1px solid #f3b8cf;
+  }
+  .big-loader .mini-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffb6c1, #ff7fa8, #e04f85);
+    border-radius: 20px;
+    transition: width 0.25s linear;
+  }
+
+  /* page 3 — riddle */
+  .riddle-box {
+    background: rgba(255, 240, 248, 0.8);
+    border-radius: 30px;
+    padding: 1.5rem;
+    border: 2px solid #f3c4d6;
+    margin-bottom: 1rem;
+  }
+  .riddle-q {
+    font-weight: 700;
+    color: #8a3b5c;
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .riddle-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .riddle-opt {
+    background: #fff0f7;
+    border: 2px solid #f3c4d6;
+    border-radius: 30px;
+    padding: 0.85rem 1.2rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #8a3b5c;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .riddle-opt:hover { background: #ffe2ed; border-color: #d45d8c; }
+  .riddle-opt.correct {
+    background: #d7f5e2;
+    border-color: #7bc99a;
+    color: #1f6b3f;
+  }
+  .riddle-opt.wrong {
+    background: #ffe0e0;
+    border-color: #e08a8a;
+    color: #9b2b2b;
+    animation: shake 0.35s;
+  }
+  .riddle-opt:disabled { cursor: default; opacity: 0.85; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* page 4 — memory flip cards */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 1rem 0;
+  }
+  .memory-card {
+    perspective: 800px;
+    height: 150px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .memory-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(.34,1.56,.64,1);
+    transform-style: preserve-3d;
+  }
+  .memory-card.flipped .memory-inner { transform: rotateY(180deg); }
+  .memory-front, .memory-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.8rem;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .memory-front {
+    background: linear-gradient(145deg, #ffd9e6, #ffb6cf);
+    color: #8a3b5c;
+    border: 2px solid #f4a2b0;
+    font-size: 2rem;
+  }
+  .memory-front span.small { font-size: 0.8rem; margin-top: 0.4rem; }
+  .memory-back {
+    background: #fff0f7;
+    color: #6b2442;
+    border: 2px solid #f3c4d6;
+    transform: rotateY(180deg);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  /* page 5 — button wall */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+    margin: 1.5rem 0;
+  }
+  .wall-btn {
+    background: linear-gradient(145deg, #ffeaf1, #ffc1d6);
+    border: 2px solid #f3a9c4;
+    border-radius: 24px;
+    padding: 1.2rem 0.6rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #a13e64;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #d999b0;
+    transition: all 0.12s;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wall-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d999b0; }
+  .wall-btn i { font-size: 1.4rem; color: #c94f7c; }
+  .wall-btn.wrong-pick { animation: shake 0.35s; background: #ffe0e0; }
+  .wall-btn.correct-pick {
+    background: linear-gradient(145deg, #d7f5e2, #9fe3b8);
+    border-color: #7bc99a;
+    color: #1f6b3f;
+    box-shadow: 0 6px 0 #5fb37e;
+  }
+  .wall-btn.correct-pick i { color: #1f6b3f; }
+
+  /* tribute */
+  .tribute {
+    background: rgba(255, 240, 248, 0.75);
+    border-radius: 32px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-left: 8px solid #f4a2b0;
+    border-right: 8px solid #f4a2b0;
+    color: #4f2b3a;
+  }
+  .tribute p {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 0.8rem;
+  }
+  .tribute p:last-child { margin-bottom: 0; }
+  .highlight {
+    background: #ffe2ec;
+    padding: 0.1rem 0.4rem;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #b32e5e;
+  }
+
+  /* runaway button */
+  #runawayBtn {
+    position: relative;
+    transition: transform 0.25s ease;
+    z-index: 20;
+  }
+  #runawayBtn.caught { transition: transform 0.3s ease; }
+
+  /* fake popups */
+  .fake-popup {
+    position: fixed;
+    z-index: 999;
+    background: #fff0f7;
+    border: 2px solid #f3a9c4;
+    border-radius: 24px;
+    padding: 1.2rem 1.4rem;
+    max-width: 280px;
+    box-shadow: 0 15px 30px -8px rgba(180, 80, 120, 0.5);
+    font-weight: 600;
+    color: #7a2e4f;
+    font-size: 0.92rem;
+    animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    text-align: center;
+  }
+  .fake-popup i { font-size: 1.5rem; color: #d45d8c; display: block; margin-bottom: 0.4rem; }
+  .fake-popup .popup-btn {
+    margin-top: 0.8rem;
+    background: #ffb6cf;
+    border: none;
+    padding: 0.4rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 700;
+    color: #6b2442;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    box-shadow: 0 4px 0 #e090ac;
+  }
+  .fake-popup .popup-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #e090ac; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.7); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* loading overlay (page 1 -> 2 transition) */
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(255, 235, 245, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    backdrop-filter: blur(6px);
+  }
+  .loading-overlay.show { display: flex; }
+  .loader-heart { font-size: 3rem; animation: beat 0.8s infinite; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.25); }
+  }
+  .loading-text {
+    font-weight: 700;
+    color: #a13e64;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .footer-note {
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    text-align: center;
+    color: #b37593;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .footer-note span {
+    background: rgba(255, 230, 240, 0.7);
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+  }
+
+  .tiny-creature {
+    display: inline-block;
+    animation: wobble 3s infinite alternate;
+    font-size: 1.7rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @keyframes wobble {
+    0%   { transform: rotate(-4deg) translateY(0); }
+    100% { transform: rotate(6deg) translateY(-6px); }
+  }
+
+  /* next button */
+  .next-btn {
+    display: block;
+    margin: 1.5rem auto 0.5rem;
+    background: linear-gradient(145deg, #ffb6cf, #f48fb1);
+    border: none;
+    border-radius: 60px;
+    padding: 0.9rem 2.2rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #d45d8c, 0 12px 20px -6px rgba(180, 80, 120, 0.4);
+    transition: all 0.12s;
+    text-shadow: 0 1px 2px rgba(150, 50, 90, 0.3);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d45d8c; }
+  .next-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 6px 0 #d45d8c;
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 1.8rem 1.2rem; border-radius: 36px; }
+    .header h1 { font-size: 1.9rem; }
+    .annoy-btn { padding: 0.7rem 1.1rem; font-size: 0.88rem; }
+    .tribute p { font-size: 0.95rem; }
+    .memory-card { height: 140px; }
+    .big-loader .loader-percent { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-bubble"></div>
+<div class="bg-bubble"></div>
+<div class="bg-bubble"></div>
+<div class="bg-bubble"></div>
+
+<main class="card">
+
+  <!-- PAGE INDICATOR -->
+  <div class="page-indicator" id="pageIndicator">
+    <div class="dot active" data-page="1"></div>
+    <div class="dot" data-page="2"></div>
+    <div class="dot" data-page="3"></div>
+    <div class="dot" data-page="4"></div>
+    <div class="dot" data-page="5"></div>
+    <div class="dot" data-page="6"></div>
+  </div>
+
+  <!-- ==================== PAGE 1 : THE GATE ==================== -->
+  <section class="page active" id="page1">
+    <div class="header">
+      <h1><i class="fas fa-crown"></i> Manni <i class="fas fa-heart"></i></h1>
+      <div class="subhead">
+        <i class="fas fa-star"></i> certified annoying legend <i class="fas fa-star"></i>
+      </div>
+    </div>
+
+    <div class="roast-meter">
+      <div class="label">
+        <span>🔥 Roast Meter</span>
+        <span id="roastPercent">0%</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+      </div>
+      <div class="roast-status" id="roastStatus">start annoying her… if you dare 😏</div>
+    </div>
+
+    <div class="annoying-zone">
+      <button type="button" class="annoy-btn" data-msg="😤 you're SO annoying… but I keep coming back. explain." data-roast="12">
+        <i class="fas fa-face-grin-tears"></i> you're annoying
+      </button>
+      <button type="button" class="annoy-btn" data-msg="🙄 so extra! but honestly, life would be boring without your drama." data-roast="18">
+        <i class="fas fa-face-rolling-eyes"></i> so extra
+      </button>
+      <button type="button" class="annoy-btn" data-msg="💗 softie alert! you're literally a marshmallow with anxiety." data-roast="10">
+        <i class="fas fa-face-kiss-wink-heart"></i> softie alert
+      </button>
+      <button type="button" class="annoy-btn" data-msg="🎭 dramatic much? you overthink everything and I love that about you." data-roast="15">
+        <i class="fas fa-face-grin-stars"></i> dramatic much?
+      </button>
+      <button type="button" class="annoy-btn" data-msg="🤍 okay fine… you're annoying but you're MY annoying. ily." data-roast="8">
+        <i class="fas fa-face-smile-hearts"></i> but ily
+      </button>
+      <button type="button" class="annoy-btn" id="runawayBtn">
+        <i class="fas fa-face-dizzy"></i> catch me
+      </button>
+    </div>
+
+    <div id="messageBox" class="message-bubble">
+      <i class="fas fa-comment-dots"></i> click a button… I dare you 😏
+    </div>
+
+    <button type="button" class="next-btn" id="next1" disabled>
+      next door <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <div class="footer-note">
+      <span>🎀 door 1 / 6</span>
+      <span>🧸 bestie forever (unfortunately)</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2 : THE TRAP ==================== -->
+  <section class="page" id="page2">
+    <div class="header">
+      <h1><i class="fas fa-hourglass-half"></i> The Trap <i class="fas fa-face-dizzy"></i></h1>
+      <div class="subhead">this is where patience is tested</div>
+    </div>
+
+    <div class="big-loader">
+      <div class="loader-percent" id="loaderPercent">0%</div>
+      <div class="loader-msg" id="loaderMsg">Preparing your chaos…</div>
+      <div class="mini-track"><div class="mini-fill" id="miniFill"></div></div>
+      <button type="button" class="next-btn" id="next2" disabled>
+        continue <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <div class="footer-note">
+      <span>🎀 door 2 / 6</span>
+      <span>📉 loading… probably</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3 : THE RIDDLE ROOM ==================== -->
+  <section class="page" id="page3">
+    <div class="header">
+      <h1><i class="fas fa-owl"></i> Riddle Room <i class="fas fa-question"></i></h1>
+      <div class="subhead">answer 3 annoying questions correctly</div>
+    </div>
+
+    <div id="riddleContainer"></div>
+
+    <button type="button" class="next-btn" id="next3" disabled>
+      next door <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <div class="footer-note">
+      <span>🎀 door 3 / 6</span>
+      <span>🧠 brain required</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4 : MEMORY LANE ==================== -->
+  <section class="page" id="page4">
+    <div class="header">
+      <h1><i class="fas fa-images"></i> Memory Lane <i class="fas fa-heart"></i></h1>
+      <div class="subhead">tap each card — all of them</div>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <button type="button" class="next-btn" id="next4" disabled>
+      next door <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <div class="footer-note">
+      <span>🎀 door 4 / 6</span>
+      <span>💭 some memories stay</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5 : THE BUTTON WALL ==================== -->
+  <section class="page" id="page5">
+    <div class="header">
+      <h1><i class="fas fa-hand-pointer"></i> Button Wall <i class="fas fa-face-rolling-eyes"></i></h1>
+      <div class="subhead">only ONE button opens the final door. good luck.</div>
+    </div>
+
+    <div class="wall" id="wall"></div>
+
+    <div id="wallMessage" class="message-bubble">
+      <i class="fas fa-comment-dots"></i> pick wisely, princess
+    </div>
+
+    <button type="button" class="next-btn" id="next5" disabled>
+      next door <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <div class="footer-note">
+      <span>🎀 door 5 / 6</span>
+      <span>🎯 one is real</span>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6 : THE SOFT TRIBUTE ==================== -->
+  <section class="page" id="page6">
+    <div class="header">
+      <h1><i class="fas fa-heart"></i> The Soft Truth <i class="fas fa-heart"></i></h1>
+      <div class="subhead">you earned it, annoying one</div>
+    </div>
+
+    <div class="tribute" id="tributeBox">
+      <p><span class="highlight">Manni</span>, you're a person with a genuinely soft heart, someone who cares deeply about people and often forgets that you deserve the same care in return. You're kind, generous and helpful — whether it's helping someone in need, giving something to beggars or standing beside someone who needs you.</p>
+      <p>You've helped me countless times, and I don't think I've properly acknowledged that. You're an overthinker who can spend hours thinking about the smallest things, and sometimes you just disappear or go to sleep when everything becomes overwhelming. You feel things deeply, even when you don't always express them, and I know that people have hurt you despite the kindness you've shown them.</p>
+      <p>You aren't someone who intentionally wants to hurt others. Sometimes you're blunt, sometimes unpredictable, and sometimes I genuinely don't understand what's going on inside that little head of yours. Our friendship has its own collection of stupid arguments, unnecessary fights, teasing, roasting, annoying each other and saying random things. We can fight over the most ridiculous things and then return to talking as though absolutely nothing happened.</p>
+      <p>One of my memorable experiences with you was celebrating my girlfriend's birthday even when she wasn't present. Someone called her bhabhi, and somehow that became the reason for our little celebration. I was busy performing my so-called hubby duties, and honestly, it was masttt. She didn't even know about that celebration.</p>
+      <p>I also remember spending time with you during a phase when I was feeling hurt and disappointed, constantly expecting a message that wasn't coming. There have been moments when I've laughed with you, enjoyed myself, cried, shared my sorrow and simply existed without having to pretend that everything was fine. You've witnessed different versions of me, not just the cheerful one. You've been around during some of my difficult moments, and that is something I genuinely appreciate.</p>
+      <p>Maybe we don't always understand each other, maybe we sometimes say things we shouldn't, and maybe our friendship is filled with more nonsense than sensible conversations, but that's part of what makes our interactions memorable. I hope you never lose your generosity, your kindness or that soft-hearted little nature of yours. Don't let people who failed to appreciate your goodness make you believe that being kind is a weakness. You deserve people who care for you just as sincerely as you care for them.</p>
+      <p>And thank you for being present in my sorrow, my laughter, my tears and my happiness. You might not realise how much some of these ordinary moments mean to me, but I do.</p>
+    </div>
+
+    <div style="display:flex; justify-content:center; margin:0.5rem 0;">
+      <span class="tiny-creature" data-teddy="🧸 you clicked the teddy! you are officially a softie. no take-backs.">🧸</span>
+      <span class="tiny-creature" style="animation-delay:0.3s;" data-teddy="💗 that heart is for you, annoying one.">💗</span>
+      <span class="tiny-creature" style="animation-delay:0.6s;" data-teddy="🐻 Gubbu says hi. Bubbu says you talk too much.">🐻</span>
+    </div>
+
+    <div id="tributeMessage" class="message-bubble">
+      <i class="fas fa-comment-dots"></i> you survived all 6 doors. respect.
+    </div>
+
+    <div class="footer-note">
+      <span>🎀 door 6 / 6 — complete</span>
+      <span>🧸 bestie forever (unfortunately)</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- popup container -->
+<div id="popupContainer"></div>
+
+<!-- loading overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loader-heart">💗</div>
+  <div class="loading-text" id="loadingText">Unlocking…</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- PAGE NAVIGATION ----------
+  const pages = document.querySelectorAll('.page');
+  const dots  = document.querySelectorAll('.dot');
+  let currentPage = 1;
+
+  function goToPage(n) {
+    pages.forEach(function (p, i) {
+      p.classList.toggle('active', i === n - 1);
+    });
+    dots.forEach(function (d, i) {
+      d.classList.remove('active', 'done');
+      if (i < n - 1) d.classList.add('done');
+      if (i === n - 1) d.classList.add('active');
+    });
+    currentPage = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- SHARED: MESSAGE + POPUPS ----------
+  const popupContainer = document.getElementById('popupContainer');
+
+  const popupMessages = [
+    '⚠️ Manni detected overthinking again. Please intervene.',
+    '📢 Reminder: you are annoying. But also loved.',
+    "🧸 Gubbu says: 'stop being dramatic, princess.'",
+    "💌 A wild compliment appeared: you're kinda cute when you're mad.",
+    "🔔 Ding! You have 1 new reason to smile. It's me.",
+    "😌 Breathe. You're doing fine. Annoying, but fine.",
+    "🎀 Bubbu says: 'you talk a lot. but okay.'",
+    '✨ Softie alert! Emotional support human required.',
+    '🚨 Annoyance level rising. Please stay seated.',
+    '💅 Drama detected. Sources: you.'
+  ];
+
+  function spawnPopup() {
+    const div = document.createElement('div');
+    div.className = 'fake-popup';
+    const msg = popupMessages[Math.floor(Math.random() * popupMessages.length)];
+    div.innerHTML = '<i class="fas fa-bell"></i>' + msg +
+      '<br><button class="popup-btn" type="button">ok fine</button>';
+    popupContainer.appendChild(div);
+
+    const popupW = div.offsetWidth;
+    const popupH = div.offsetHeight;
+    const pad = 12;
+    const maxX = Math.max(pad, window.innerWidth  - popupW - pad);
+    const maxY = Math.max(pad, window.innerHeight - popupH - pad);
+    const x = pad + Math.random() * Math.max(1, maxX - pad);
+    const y = pad + Math.random() * Math.max(1, maxY - pad);
+    div.style.left = x + 'px';
+    div.style.top  = y + 'px';
+
+    div.querySelector('.popup-btn').addEventListener('click', function () {
+      if (div.parentNode) div.parentNode.removeChild(div);
+    });
+    setTimeout(function () {
+      if (div.parentNode) div.parentNode.removeChild(div);
+    }, 8000);
+  }
+
+  // =========================================================
+  // PAGE 1 : THE GATE
+  // =========================================================
+  const meterFill      = document.getElementById('meterFill');
+  const roastPercent   = document.getElementById('roastPercent');
+  const roastStatus    = document.getElementById('roastStatus');
+  const messageBox     = document.getElementById('messageBox');
+  const runawayBtn     = document.getElementById('runawayBtn');
+  const next1          = document.getElementById('next1');
+  const cardEl         = document.querySelector('.card');
+
+  let roast          = 0;
+  let unlocked       = false;
+  let runawayClicks  = 0;
+  let runawayEnabled = true;
+
+  function setMessage(html) {
+    messageBox.innerHTML = '<i class="fas fa-heart-circle-exclamation"></i> ' + html;
+  }
+
+  function updateRoast(amount) {
+    if (unlocked) return;
+    roast = Math.min(100, roast + amount);
+    meterFill.style.width = roast + '%';
+    roastPercent.textContent = roast + '%';
+
+    if (roast < 25) {
+      roastStatus.textContent = 'annoying her gently… 🥺';
+    } else if (roast < 50) {
+      roastStatus.textContent = 'okay she is getting irritated 😅';
+    } else if (roast < 75) {
+      roastStatus.textContent = 'she is definitely annoyed now 😤';
+    } else if (roast < 100) {
+      roastStatus.textContent = 'almost there… one more push 👀';
+    } else {
+      roastStatus.textContent = 'MAXIMUM ANNOYANCE REACHED 💀';
+      unlockPage1();
+    }
+  }
+
+  function unlockPage1() {
+    if (unlocked) return;
+    unlocked = true;
+    next1.disabled = false;
+    setMessage('🎉 roast meter full. door 2 awaits. click next.');
+  }
+
+  const annoyButtons = document.querySelectorAll('.annoy-btn:not(#runawayBtn)');
+  annoyButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const msg      = btn.getAttribute('data-msg') || 'annoying.';
+      const roastAmt = parseInt(btn.getAttribute('data-roast'), 10) || 10;
+      setMessage(msg);
+      updateRoast(roastAmt);
+      if (Math.random() < 0.4) spawnPopup();
+    });
+
+    btn.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      updateRoast(7);
+      setMessage("😈 double click? someone's eager to annoy her. respect.");
+    });
+  });
+
+  function dodgeOnce() {
+    if (!runawayEnabled || unlocked) return;
+    const cardRect = cardEl.getBoundingClientRect();
+    const btnRect  = runawayBtn.getBoundingClientRect();
+    const maxX = Math.max(0, cardRect.width  - btnRect.width  - 40);
+    const maxY = Math.max(0, cardRect.height - btnRect.height - 40);
+    const randX = (Math.random() * maxX) - (maxX / 2);
+    const randY = (Math.random() * Math.min(maxY, 120)) - (Math.min(maxY, 120) / 2);
+    runawayBtn.style.transform = 'translate(' + randX + 'px, ' + randY + 'px)';
+  }
+  runawayBtn.addEventListener('mouseenter', dodgeOnce);
+  runawayBtn.addEventListener('touchstart', function (e) {
+    if (!runawayEnabled || unlocked) return;
+    e.preventDefault();
+    dodgeOnce();
+  }, { passive: false });
+
+  runawayBtn.addEventListener('click', function () {
+    if (unlocked) {
+      setMessage("😌 okay okay, no more running. click next.");
+      return;
+    }
+    runawayClicks++;
+    updateRoast(5);
+    if (runawayClicks >= 3) {
+      runawayEnabled = false;
+      runawayBtn.style.transform = 'translate(0, 0)';
+      runawayBtn.classList.add('caught');
+      setMessage("😩 FINE. You caught me. I'll stop running. (but I'm still annoying)");
+    } else {
+      setMessage('🏃‍♀️ you clicked me ' + runawayClicks + ' times and I still ran away. impressive persistence.');
+    }
+  });
+
+  next1.addEventListener('click', function () { goToPage(2); });
+
+  // =========================================================
+  // PAGE 2 : THE TRAP (lying loader)
+  // =========================================================
+  const loaderPercent = document.getElementById('loaderPercent');
+  const loaderMsg     = document.getElementById('loaderMsg');
+  const miniFill      = document.getElementById('miniFill');
+  const next2         = document.getElementById('next2');
+  let page2Started    = false;
+
+  function startPage2Trap() {
+    if (page2Started) return;
+    page2Started = true;
+
+    const stages = [
+      { pct: 12,  msg: 'waking up the teddies…',           delay: 400  },
+      { pct: 38,  msg: 'counting your overthinking hours…', delay: 500  },
+      { pct: 67,  msg: 'loading drama…',                    delay: 500  },
+      { pct: 99,  msg: 'almost there…',                     delay: 700  },
+      { pct: 4,   msg: 'oops. something went wrong. restarting.', delay: 650 },
+      { pct: 47,  msg: 'reloading… please don\'t complain',  delay: 550 },
+      { pct: 89,  msg: 'final stretch…',                     delay: 600 },
+      { pct: 21,  msg: 'ha. got you again.',                 delay: 700 },
+      { pct: 63,  msg: 'okay seriously this time…',          delay: 550 },
+      { pct: 100, msg: 'fine. it\'s done. you may proceed.', delay: 700 }
+    ];
+
+    let i = 0;
+    function step() {
+      if (i >= stages.length) {
+        next2.disabled = false;
+        loaderMsg.textContent = '🎉 door 3 unlocked. click continue.';
+        return;
+      }
+      const s = stages[i];
+      loaderPercent.textContent = s.pct + '%';
+      miniFill.style.width = s.pct + '%';
+      loaderMsg.textContent = s.msg;
+      if (s.pct < 100 && Math.random() < 0.25) spawnPopup();
+      i++;
+      setTimeout(step, s.delay);
+    }
+    step();
+  }
+
+  next2.addEventListener('click', function () {
+    goToPage(3);
+    startPage3();
+  });
+
+  // =========================================================
+  // PAGE 3 : RIDDLE ROOM
+  // =========================================================
+  const riddleContainer = document.getElementById('riddleContainer');
+  const next3           = document.getElementById('next3');
+  let page3Started      = false;
+  let riddlesSolved     = 0;
+
+  const riddles = [
+    {
+      q: "What gets bigger the more you take away from it?",
+      options: ["A hole", "A cake", "Your patience with me"],
+      answer: 0,
+      wrongMsg: "nope. think. it's not about your patience (though that's shrinking too)."
+    },
+    {
+      q: "I have hands but cannot clap. I tell you when moments pass. What am I?",
+      options: ["A teddy", "A clock", "Your overthinking brain"],
+      answer: 1,
+      wrongMsg: "close but no. hint: it ticks. not your thoughts (they don't stop)."
+    },
+    {
+      q: "What can you give someone without spending a single coin?",
+      options: ["A gift", "Kindness", "A lecture"],
+      answer: 1,
+      wrongMsg: "hmm. you can give all three but only one is free. try again."
+    }
+  ];
+
+  function startPage3() {
+    if (page3Started) return;
+    page3Started = true;
+    let currentRiddle = 0;
+
+    function renderRiddle() {
+      if (currentRiddle >= riddles.length) {
+        riddleContainer.innerHTML = '<div class="riddle-box" style="text-align:center;font-weight:700;color:#1f6b3f;">🎉 all riddles solved. door 4 awaits.</div>';
+        next3.disabled = false;
+        return;
+      }
+      const r = riddles[currentRiddle];
+      let html = '<div class="riddle-box">';
+      html += '<div class="riddle-q">Riddle ' + (currentRiddle + 1) + ' / ' + riddles.length + '<br>' + r.q + '</div>';
+      html += '<div class="riddle-options">';
+      r.options.forEach(function (opt, idx) {
+        html += '<button type="button" class="riddle-opt" data-idx="' + idx + '">' + opt + '</button>';
+      });
+      html += '</div></div>';
+      riddleContainer.innerHTML = html;
+
+      const opts = riddleContainer.querySelectorAll('.riddle-opt');
+      opts.forEach(function (optBtn) {
+        optBtn.addEventListener('click', function () {
+          const idx = parseInt(optBtn.getAttribute('data-idx'), 10);
+          if (idx === r.answer) {
+            optBtn.classList.add('correct');
+            opts.forEach(function (o) { o.disabled = true; });
+            setTimeout(function () {
+              currentRiddle++;
+              renderRiddle();
+            }, 700);
+          } else {
+            optBtn.classList.add('wrong');
+            optBtn.disabled = true;
+            const box = riddleContainer.querySelector('.riddle-q');
+            const note = document.createElement('div');
+            note.style.cssText = 'text-align:center;font-weight:600;color:#9b2b2b;margin-top:0.5rem;font-size:0.9rem;';
+            note.textContent = r.wrongMsg;
+            box.parentNode.appendChild(note);
+            setTimeout(function () { note.remove(); }, 2500);
+          }
+        });
+      });
+    }
+    renderRiddle();
+  }
+
+  next3.addEventListener('click', function () {
+    goToPage(4);
+    startPage4();
+  });
+
+  // =========================================================
+  // PAGE 4 : MEMORY LANE
+  // =========================================================
+  const memoryGrid = document.getElementById('memoryGrid');
+  const next4      = document.getElementById('next4');
+  let page4Started = false;
+  let cardsFlipped = 0;
+
+  const memories = [
+    { front: "🎂", label: "the bhabhi birthday", back: "Celebrating my girlfriend's birthday even when she wasn't present. Someone called her bhabhi, and somehow that became the reason for our little celebration." },
+    { front: "🫂", label: "the hard phase", back: "You stayed around when I was hurt and disappointed, constantly expecting a message that wasn't coming. You didn't fix it. You just existed with me." },
+    { front: "😂", label: "stupid fights", back: "We fight over the most ridiculous things and then return to talking as though absolutely nothing happened." },
+    { front: "🎭", label: "different versions of me", back: "You've witnessed different versions of me, not just the cheerful one. You've seen the tired, sad, quiet ones." },
+    { front: "💗", label: "the soft heart", back: "You care deeply about people and often forget that you deserve the same care in return." },
+    { front: "🧸", label: "the nonsense", back: "Our friendship is filled with more nonsense than sensible conversations. That's the whole point." }
+  ];
+
+  function startPage4() {
+    if (page4Started) return;
+    page4Started = true;
+    let html = '';
+    memories.forEach(function (m, i) {
+      html += '<div class="memory-card" data-idx="' + i + '">' +
+        '<div class="memory-inner">' +
+          '<div class="memory-front">' + m.front + '<span class="small">' + m.label + '</span></div>' +
+          '<div class="memory-back">' + m.back + '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    memoryGrid.innerHTML = html;
+
+    memoryGrid.querySelectorAll('.memory-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        if (card.classList.contains('flipped')) return;
+        card.classList.add('flipped');
+        cardsFlipped++;
+        if (cardsFlipped >= memories.length) {
+          next4.disabled = false;
+        }
+      });
+    });
+  }
+
+  next4.addEventListener('click', function () {
+    goToPage(5);
+    startPage5();
+  });
+
+  // =========================================================
+  // PAGE 5 : BUTTON WALL
+  // =========================================================
+  const wall        = document.getElementById('wall');
+  const wallMessage = document.getElementById('wallMessage');
+  const next5       = document.getElementById('next5');
+  let page5Started  = false;
+
+  const wallButtons = [
+    { emoji: '🎀', label: 'the pink one',   correct: false, sass: 'nah. too obvious. try again.' },
+    { emoji: '🧸', label: 'the teddy one',  correct: false, sass: 'cute choice. wrong choice.' },
+    { emoji: '💗', label: 'the heart one',  correct: true,  sass: '💗 you found it. the heart one. obviously.' },
+    { emoji: '🍰', label: 'the cake one',   correct: false, sass: 'not everything is cake, Manni.' },
+    { emoji: '🎂', label: 'the bday one',   correct: false, sass: 'spiritually correct. factually wrong.' }
+  ];
+
+  function startPage5() {
+    if (page5Started) return;
+    page5Started = true;
+
+    // shuffle
+    const shuffled = wallButtons.slice().sort(function () { return Math.random() - 0.5; });
+
+    let html = '';
+    shuffled.forEach(function (b, i) {
+      html += '<button type="button" class="wall-btn" data-idx="' + i + '">' +
+        '<i class="fas fa-heart"></i>' +
+        '<span>' + b.emoji + ' ' + b.label + '</span>' +
+      '</button>';
+    });
+    wall.innerHTML = html;
+
+    const btns = wall.querySelectorAll('.wall-btn');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = parseInt(btn.getAttribute('data-idx'), 10);
+        const b = shuffled[idx];
+        if (b.correct) {
+          btn.classList.add('correct-pick');
+          btns.forEach(function (x) { x.disabled = true; });
+          wallMessage.innerHTML = '<i class="fas fa-heart-circle-exclamation"></i> ' + b.sass;
+          next5.disabled = false;
+          if (Math.random() < 0.6) spawnPopup();
+        } else {
+          btn.classList.add('wrong-pick');
+          btn.disabled = true;
+          wallMessage.innerHTML = '<i class="fas fa-heart-circle-exclamation"></i> ' + b.sass;
+          setTimeout(function () { btn.classList.remove('wrong-pick'); }, 400);
+        }
+      });
+    });
+  }
+
+  next5.addEventListener('click', function () {
+    goToPage(6);
+    startPage6();
+  });
+
+  // =========================================================
+  // PAGE 6 : THE SOFT TRIBUTE
+  // =========================================================
+  const tributeMessage = document.getElementById('tributeMessage');
+  let page6Started = false;
+
+  function startPage6() {
+    if (page6Started) return;
+    page6Started = true;
+
+    document.querySelectorAll('.tiny-creature').forEach(function (teddy) {
+      teddy.addEventListener('click', function () {
+        const line = teddy.getAttribute('data-teddy');
+        if (line) {
+          tributeMessage.innerHTML = '<i class="fas fa-heart-circle-exclamation"></i> ' + line;
+        }
+      });
+    });
+
+    setTimeout(function () {
+      tributeMessage.innerHTML = '<i class="fas fa-heart-circle-exclamation"></i> you survived all 6 doors. respect. 💗';
+    }, 3000);
+
+    // extra annoying popup after tribute shows
+    setTimeout(function () { spawnPopup(); }, 6000);
+  }
+
+  // =========================================================
+  // PAGE 2 auto-start when she reaches it
+  // =========================================================
+  // Hook into goToPage indirectly: we can observe dot clicks? simpler:
+  // We start page2 trap once page2 becomes active. Use a MutationObserver-free
+  // approach: patch goToPage to call page2 starter.
+  const _origGoToPage = goToPage;
+  goToPage = function (n) {
+    _origGoToPage(n);
+    if (n === 2 && !page2Started) startPage2Trap();
+  };
+
+  // =========================================================
+  // INIT
+  // =========================================================
+  goToPage(1);
+})();
+</script>
+</body>
+</html>
